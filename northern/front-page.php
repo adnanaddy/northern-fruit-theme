@@ -36,6 +36,8 @@ $nf_people = nf_people();
 	</div>
 </section>
 
+<?php get_template_part( 'template-parts/home-help', null, array( 'part' => 'season' ) ); ?>
+
 <section class="sec">
 	<div class="wrap">
 		<p class="statement rise"><?php nf_t( 'home_statement' ); ?></p>
@@ -48,6 +50,8 @@ $nf_people = nf_people();
 		</div>
 	</div>
 </section>
+
+<?php get_template_part( 'template-parts/home-help', null, array( 'part' => 'paths' ) ); ?>
 
 <section class="sec story" aria-labelledby="story-h">
 	<div class="wrap">
@@ -93,13 +97,20 @@ $nf_people = nf_people();
 			<h2 class="h2" id="bel-h"><?php nf_t( 'beliefs_title' ); ?></h2>
 			<p class="lead muted"><?php nf_t( 'beliefs_lead' ); ?></p>
 		</div>
-		<ul class="beliefs-list">
-			<?php for ( $nf_i = 1; $nf_i <= 5; $nf_i++ ) : ?>
-				<?php if ( nf_get( "belief{$nf_i}_quote" ) ) : ?>
-					<li class="belief"><q><?php nf_t( "belief{$nf_i}_quote" ); ?></q><p><?php nf_h( "belief{$nf_i}_proof" ); ?></p></li>
-				<?php endif; ?>
-			<?php endfor; ?>
-		</ul>
+		<?php $nf_beliefs = array_values( array_filter( range( 1, 5 ), fn( $n ) => '' !== nf_get( "belief{$n}_quote" ) ) ); ?>
+		<div class="bel-grid">
+			<div class="bel-stage" aria-hidden="true">
+				<?php foreach ( $nf_beliefs as $nf_k => $nf_n ) : ?>
+					<img<?php echo 0 === $nf_k ? ' class="on"' : ''; ?> src="<?php echo esc_url( nf_img( "belief{$nf_n}_img" ) ); ?>" alt="" width="1000" height="1333" loading="lazy">
+				<?php endforeach; ?>
+				<span class="bel-count"><b id="belNum">1</b>of <?php echo count( $nf_beliefs ); ?></span>
+			</div>
+			<ul class="beliefs-list">
+				<?php foreach ( $nf_beliefs as $nf_k => $nf_n ) : ?>
+					<li class="belief<?php echo 0 === $nf_k ? ' on' : ''; ?>" data-i="<?php echo (int) $nf_k; ?>"><q><?php nf_t( "belief{$nf_n}_quote" ); ?></q><p><?php nf_h( "belief{$nf_n}_proof" ); ?></p></li>
+				<?php endforeach; ?>
+			</ul>
+		</div>
 	</div>
 </section>
 

@@ -23,7 +23,7 @@
   /* ---------- copy buttons ---------- */
   document.addEventListener('click', e => {
     const b = e.target.closest('.copybtn'); if (!b) return;
-    const done = () => { b.textContent = 'Copied'; b.classList.add('done'); setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1600); };
+    const label = b.dataset.label || (b.dataset.label = b.textContent); const done = () => { b.textContent = 'Copied'; b.classList.add('done'); setTimeout(() => { b.textContent = label; b.classList.remove('done'); }, 1600); };
     const fallback = () => { const n = b.previousElementSibling; if (!n) return; const r = document.createRange(); r.selectNodeContents(n); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
     try { navigator.clipboard.writeText(b.dataset.copy).then(done, fallback); } catch (err) { fallback(); }
   });
@@ -284,5 +284,93 @@
     if (document.fonts) document.fonts.ready.then(() => { if (warmed && canvas.offsetParent) draw(); });
     requestAnimationFrame(loop);
   }
+
+  /* ---------- what we believe: same scroll story as blossom to box ---------- */
+  const beliefs = $$('.bel-grid .belief'), belImgs = $$('.bel-stage img'), belNum = $('#belNum');
+  if (beliefs.length) {
+    const belIO = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        const i = +en.target.dataset.i;
+        beliefs.forEach(b => b.classList.toggle('on', b === en.target));
+        belImgs.forEach((im, k) => im.classList.toggle('on', k === i));
+        if (belNum) belNum.textContent = String(i + 1);
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    beliefs.forEach(b => belIO.observe(b));
+  }
+
+  /* ---------- floating Talk to us ---------- */
+  const fabBtn = $('#fabBtn'), fabPanel = $('#fabPanel');
+  if (fabBtn && fabPanel) {
+    const closeFab = () => { fabPanel.hidden = true; fabBtn.setAttribute('aria-expanded', 'false'); };
+    fabBtn.addEventListener('click', () => {
+      const open = fabPanel.hidden;
+      fabPanel.hidden = !open; fabBtn.setAttribute('aria-expanded', String(open));
+      if (open) $('.fab-row', fabPanel).focus();
+    });
+    document.addEventListener('click', e => { if (!e.target.closest('#fab')) closeFab(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !fabPanel.hidden) { closeFab(); fabBtn.focus(); } });
+  }
+
+  /* ---------- what's in season (typical north-central Washington timing) ---------- */
+  const seasonChart = $('.season-chart');
+  if (seasonChart) {
+    const doy = (m, d) => Math.round((new Date(2025, m, d) - new Date(2025, 0, 1)) / 864e5);
+    const pct = d => (d / 365 * 100).toFixed(2) + '%';
+    const CHERRY = [doy(5, 10), doy(7, 20)], APPLE = [doy(7, 10), doy(10, 10)];
+    const now = new Date(), today = doy(now.getMonth(), now.getDate());
+    const on = r => today >= r[0] && today <= r[1];
+    const place = (el, r) => { el.style.left = pct(r[0]); el.style.width = pct(r[1] - r[0]); };
+    place($('#segApple'), APPLE); place($('#segCherry'), CHERRY);
+    const track = $('.season-track', seasonChart);
+    const setToday = () => { const offset = track.getBoundingClientRect().left - seasonChart.getBoundingClientRect().left; $('#ssToday').style.left = (offset + track.clientWidth * today / 365) + 'px'; };
+    setToday(); new ResizeObserver(setToday).observe(seasonChart);
+    const cherries = on(CHERRY), harvest = on(APPLE);
+    $('#ssNow').textContent = cherries && harvest ? 'Cherries finishing, apple harvest starting'
+      : cherries ? 'Cherry season is on' : harvest ? 'Apple harvest is on' : 'Apples shipping from storage';
+    const weeks = Math.round(((CHERRY[0] - today + 365) % 365) / 7);
+    $('#ssNext').textContent = cherries ? 'Apples ship from storage all year. Call sales for today’s fruit.'
+      : 'Cherries usually start in mid-June' + (weeks > 1 ? ', about ' + weeks + ' weeks away.' : '.') + ' Typical Washington timing.';
+  }
+
+  /* ---------- become a grower: instant checks, then a normal post to WordPress ---------- */
+  const gfForm = $('#gfForm');
+  if (gfForm) {
+    const crops = () => $$('#gfCrops input:checked', gfForm).length;
+    const checks = [
+      ['#gfName', '#gfNameErr', v => v ? '' : 'Enter your name.'],
+      ['#gfPhone', '#gfPhoneErr', v => v.replace(/\D/g, '').length >= 10 ? '' : v ? 'Check the phone number. It needs at least 10 digits.' : 'Enter a phone number so we can call you.'],
+      ['#gfEmail', '#gfEmailErr', v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Check the email address. It should look like name@company.com.'],
+      ['#gfWhere', '#gfWhereErr', v => v ? '' : 'Tell us roughly where your orchard is.']
+    ];
+    const validate = () => {
+      let first = null;
+      checks.forEach(([f, err, test]) => {
+        const input = $(f, gfForm), msg = test(input.value.trim());
+        $(err, gfForm).textContent = msg; input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        if (msg) input.setAttribute('aria-describedby', err.slice(1)); else input.removeAttribute('aria-describedby');
+        if (msg && !first) first = input;
+      });
+      const cropMsg = crops() ? '' : 'Pick at least one fruit.';
+      $('#gfCropsErr', gfForm).textContent = cropMsg;
+      if (cropMsg && !first) first = $('#gfCrops input', gfForm);
+      return first;
+    };
+    checks.forEach(([f]) => $(f, gfForm).addEventListener('input', () => { if ($(f, gfForm).getAttribute('aria-invalid') === 'true') validate(); }));
+    gfForm.addEventListener('submit', e => {
+      const bad = validate();
+      if (bad) { e.preventDefault(); bad.focus(); return; }
+      const send = $('.cf-send', gfForm);
+      if (send) { send.disabled = true; send.firstChild.textContent = 'Sending… '; }
+    });
+    window.addEventListener('pageshow', e => {
+      const send = $('.cf-send', gfForm);
+      if (e.persisted && send) { send.disabled = false; send.firstChild.textContent = 'Send my details '; }
+    });
+  }
+  const gfSent = $('#gfSent');
+  if (gfSent && location.hash === '#grower-form') gfSent.focus({ preventScroll: true });
+
   $$('.sizer').forEach(makeSizer);
 })();
