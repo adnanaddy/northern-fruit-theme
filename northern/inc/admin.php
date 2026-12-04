@@ -61,6 +61,8 @@ function nf_site_pages(): array {
 		'contact'                  => array( 'Contact', 'Designed Contact page with contact form' ),
 		'food-safety'              => array( 'Food Safety', 'Designed Food safety page' ),
 		'directions-2'             => array( 'Directions', 'Designed Directions page with map' ),
+		'become-a-grower'          => array( 'Become a grower', 'New: grower interest form that emails the office' ),
+		'careers'                  => array( 'Careers', 'New: where to work and how to apply' ),
 		'email-resume-2'           => array( 'Email Resume', 'Standard page, keeps its Gravity Forms resume form' ),
 		'machine-readable-files'   => array( 'Machine Readable Files', 'Standard page, keeps its insurance file viewer' ),
 		'sms-terms-and-conditions' => array( 'SMS Terms and Conditions', 'Standard page, keeps its legal text' ),
@@ -264,7 +266,7 @@ function nf_setup_page(): void {
 			<?php wp_nonce_field( 'nf_setup' ); ?>
 			<input type="hidden" name="action" value="nf_setup"><input type="hidden" name="nf_task" value="pages">
 			<?php submit_button( 'Create missing pages', 'secondary', 'submit', false ); ?>
-			<p class="description">Only for a fresh test site. Existing pages are never changed.</p>
+			<p class="description">Creates only the pages that are missing, such as the new Become a grower and Careers pages. Existing pages are never changed.</p>
 		</form>
 
 		<h2 style="margin-top:32px">3. Text and photos</h2>

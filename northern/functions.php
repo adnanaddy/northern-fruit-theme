@@ -16,5 +16,6 @@ require NF_DIR . '/inc/setup.php';
 require NF_DIR . '/inc/customizer.php';
 require NF_DIR . '/inc/team.php';
 require NF_DIR . '/inc/contact-form.php';
+require NF_DIR . '/inc/grower-form.php';
 require NF_DIR . '/inc/compat.php';
 require NF_DIR . '/inc/admin.php';

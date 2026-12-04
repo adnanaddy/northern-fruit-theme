@@ -19,7 +19,7 @@ $nf_places = array(
 			<div class="body">
 				<h3><?php echo esc_html( $nf_place[0] ); ?></h3>
 				<address><?php nf_address( $nf_place[1] ); ?></address>
-				<a class="dir" href="<?php echo esc_url( nf_maps_url( $nf_place[1] ) ); ?>" target="_blank" rel="noopener">Get directions</a>
+				<div class="place-actions"><a class="btn btn-dark" href="<?php echo esc_url( nf_directions_url( $nf_place[1] ) ); ?>" target="_blank" rel="noopener">Get directions <?php echo nf_arrow(); // phpcs:ignore ?></a><button class="copybtn" type="button" data-copy="<?php echo esc_attr( preg_replace( '/\s*\n\s*/', ', ', nf_get( $nf_place[1] ) ) ); ?>">Copy address</button></div>
 			</div>
 		</article>
 	<?php endforeach; ?>

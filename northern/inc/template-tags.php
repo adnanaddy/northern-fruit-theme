@@ -55,6 +55,21 @@ function nf_address( string $key ): void {
 	echo nl2br( esc_html( nf_get( $key ) ) );
 }
 
+/** Turn-by-turn directions to an address field. */
+function nf_directions_url( string $key ): string {
+	$one_line = preg_replace( '/\s*\n\s*/', ', ', trim( nf_get( $key ) ) );
+	return 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode( (string) $one_line );
+}
+
+/** The contact page's form, with a topic already picked. */
+function nf_contact_url( string $topic = '' ): string {
+	$url = nf_page_url( 'contact' );
+	if ( $topic ) {
+		$url = add_query_arg( 'topic', rawurlencode( $topic ), $url );
+	}
+	return $url . '#contact-form';
+}
+
 /** Google Maps search link for an address field. */
 function nf_maps_url( string $key ): string {
 	$one_line = preg_replace( '/\s*\n\s*/', ', ', trim( nf_get( $key ) ) );
@@ -121,6 +136,7 @@ function nf_menu_links( string $location ): array {
 
 	$defaults = 'footer' === $location
 		? array(
+			'become-a-grower'          => 'Become a grower',
 			'food-safety'              => 'Food safety',
 			'directions-2'             => 'Directions',
 			'email-resume-2'           => 'Send a resume',
@@ -134,6 +150,7 @@ function nf_menu_links( string $location ): array {
 			'growers'        => 'Growers',
 			'history'        => 'Our story',
 			'team'           => 'Team',
+			'careers'        => 'Careers',
 			'contact'        => 'Contact',
 		);
 

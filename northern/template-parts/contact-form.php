@@ -12,7 +12,8 @@ $nf_state     = nf_contact_state();
 $nf_errors    = $nf_state['errors'];
 $nf_data      = $nf_state['data'];
 $nf_shortcode = nf_get( 'contact_form_shortcode' );
-$nf_topic     = $nf_data['topic'] ?? 'Buying fruit';
+$nf_get_topic = isset( $_GET['topic'] ) && is_string( $_GET['topic'] ) ? sanitize_text_field( wp_unslash( $_GET['topic'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification -- only preselects a radio.
+$nf_topic     = $nf_data['topic'] ?? ( array_key_exists( $nf_get_topic, nf_contact_topics() ) ? $nf_get_topic : 'Buying fruit' );
 $nf_return    = get_permalink() ? get_permalink() : home_url( '/' );
 
 /** Field value after a failed send. */

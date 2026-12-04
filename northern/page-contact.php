@@ -27,6 +27,10 @@ $nf_phones = array(
 <section class="sec">
 	<div class="wrap" style="display:grid;gap:clamp(64px,8vw,120px)">
 		<?php get_template_part( 'template-parts/places' ); ?>
+		<?php $nf_map = nf_get( 'map_embed' ); ?>
+		<?php if ( $nf_map && str_starts_with( $nf_map, 'https://www.google.com/maps/' ) ) : ?>
+			<div class="nf-map" id="map"><iframe src="<?php echo esc_url( $nf_map ); ?>" title="Map of the Northern and Ice Lakes warehouses" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+		<?php endif; ?>
 		<div class="split" style="align-items:start">
 			<div style="display:grid;gap:20px">
 				<h2 class="h2">Phone numbers</h2>

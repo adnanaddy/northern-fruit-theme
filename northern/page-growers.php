@@ -38,7 +38,7 @@ nf_hero(
 		<div class="prose rise">
 			<h2 class="h3"><?php nf_t( 'return_title' ); ?></h2>
 			<?php nf_paras( 'return_text' ); ?>
-			<div class="actions" style="margin-top:8px"><a class="btn btn-dark" href="<?php echo esc_url( nf_page_url( 'contact' ) ); ?>">Talk to us <?php echo nf_arrow(); // phpcs:ignore ?></a></div>
+			<div class="actions" style="margin-top:8px"><a class="btn btn-dark" href="<?php echo esc_url( nf_page_url( 'become-a-grower' ) ); ?>">Become a grower <?php echo nf_arrow(); // phpcs:ignore ?></a><a class="btn btn-line" href="<?php echo esc_url( nf_contact_url( 'Growing with Northern' ) ); ?>">Ask a question</a></div>
 		</div>
 		<div class="pay">
 			<div class="seg" role="group" aria-label="Compare pay models">

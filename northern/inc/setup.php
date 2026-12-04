@@ -79,5 +79,7 @@ function nf_designed_pages(): array {
 		'contact'        => 'nf_contact',
 		'food-safety'    => 'nf_food_safety',
 		'directions-2'   => 'nf_contact',
+		'become-a-grower' => 'nf_grow',
+		'careers'        => 'nf_careers',
 	);
 }

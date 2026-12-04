@@ -36,6 +36,7 @@ defined( 'ABSPATH' ) || exit;
 		</nav>
 	</div>
 </footer>
+<?php get_template_part( 'template-parts/fab' ); ?>
 <?php wp_footer(); ?>
 </body>
 </html>
