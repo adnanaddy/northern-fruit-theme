@@ -7,6 +7,16 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * The company logo: the one set in Customize > Site Identity, or the bundled bear logo.
+ */
+function nf_logo( string $class = 'logo-img' ): void {
+	$id  = (int) get_theme_mod( 'custom_logo' );
+	$url = $id ? wp_get_attachment_image_url( $id, 'full' ) : '';
+	$url = $url ? $url : get_theme_file_uri( 'assets/img/logo.png' );
+	printf( '<img class="%1$s" src="%2$s" alt="Northern Fruit Company" width="608" height="268">', esc_attr( $class ), esc_url( $url ) );
+}
+
 /** The arrow icon used on buttons and links. */
 function nf_arrow(): string {
 	return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>';

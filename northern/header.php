@@ -19,7 +19,7 @@ $nf_links = nf_menu_links( 'primary' );
 <a class="skip" href="#main">Skip to content</a>
 <header class="hdr" id="hdr">
 	<div class="wrap">
-		<a class="logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Northern Fruit Company home"><b>Northern</b><span>FRUIT COMPANY</span></a>
+		<a class="logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Northern Fruit Company home"><?php nf_logo(); ?></a>
 		<nav class="nav" aria-label="Main">
 			<?php foreach ( $nf_links as $nf_i => $nf_link ) : ?>
 				<?php $nf_last = $nf_i === count( $nf_links ) - 1; ?>

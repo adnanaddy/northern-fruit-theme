@@ -475,3 +475,9 @@ body.admin-bar .sheet { padding-top: calc(env(safe-area-inset-top, 0px) + 142px)
 .pager { margin-top: 32px; }
 .pager .page-numbers { display: inline-block; padding: 8px 12px; text-decoration: none; color: var(--ink); }
 .pager .current { font-weight: 700; }
+
+/* company logo */
+.logo .logo-img { display: block; height: clamp(42px, 4.4vw, 56px); width: auto; transition: transform .3s var(--ease); }
+.logo:hover .logo-img { transform: rotate(-2deg) scale(1.03); }
+.foot-logo { display: inline-block; margin-bottom: 28px; }
+.foot-logo .logo-img { display: block; height: 72px; width: auto; }

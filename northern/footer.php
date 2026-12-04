@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 <footer class="foot dark">
 	<div class="wrap">
 		<div class="foot-top">
-			<div><small>Call the main office</small><div class="foot-phone"><?php nf_phone_link( 'phone_main' ); ?><?php nf_copy_button( nf_get( 'phone_main' ) ); ?></div></div>
+			<div><a class="foot-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Northern Fruit Company home"><?php nf_logo( 'logo-img' ); ?></a><small>Call the main office</small><div class="foot-phone"><?php nf_phone_link( 'phone_main' ); ?><?php nf_copy_button( nf_get( 'phone_main' ) ); ?></div></div>
 			<p class="muted" style="max-width:28em"><?php nf_t( 'footer_line' ); ?></p>
 		</div>
 		<div class="foot-cols">

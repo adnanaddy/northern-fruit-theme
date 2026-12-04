@@ -15,6 +15,15 @@ add_action(
 		add_theme_support( 'responsive-embeds' );
 		add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' ) );
 		add_image_size( 'nf-portrait', 600, 708, true );
+		add_theme_support(
+			'custom-logo',
+			array(
+				'height'      => 268,
+				'width'       => 608,
+				'flex-height' => true,
+				'flex-width'  => true,
+			)
+		);
 
 		register_nav_menus(
 			array(
