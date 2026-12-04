@@ -12,7 +12,7 @@
   "steps": [
     {
       "step": "installTheme",
-      "themeData": { "resource": "url", "url": "https://raw.githubusercontent.com/GITHUB_OWNER/northern-fruit-theme-preview/main/northern.zip" },
+      "themeData": { "resource": "url", "url": "https://raw.githubusercontent.com/adnanaddy/northern-fruit-theme/main/northern.zip" },
       "options": { "activate": true }
     },
     {
