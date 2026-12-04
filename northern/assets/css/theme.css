@@ -570,7 +570,7 @@ body.admin-bar .sheet { padding-top: calc(env(safe-area-inset-top, 0px) + 142px)
 @media (max-width: 600px) { .fab-btn span { display: none; } .fab-btn { padding: 16px; } }
 @media (prefers-reduced-motion: reduce) { .live, .fab-panel { animation: none; } }
 
-/* What we believe: the belief stays pinned on the left and changes as its photo scrolls by on the right */
+/* What we believe: the belief stays pinned on the left and changes as its line scrolls by on the right */
 .bel-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 120px); margin-top: clamp(40px, 6vw, 80px); }
 .bel-pin { position: sticky; top: 24vh; align-self: start; display: grid; gap: 28px; }
 .bel-count { font-size: 15px; color: var(--sage); font-variant-numeric: tabular-nums; }
@@ -583,17 +583,16 @@ body.admin-bar .sheet { padding-top: calc(env(safe-area-inset-top, 0px) + 142px)
 .bel-dots i { width: 28px; height: 3px; border-radius: 2px; background: var(--line-d); transition: background .4s, width .4s var(--ease); }
 .bel-dots i.on { width: 48px; background: var(--petal); }
 .bel-steps { list-style: none; margin: 0; padding: 0; display: grid; }
-.bel-step { min-height: min(84vh, 760px); display: grid; align-content: center; gap: 18px; transition: opacity .5s; }
-.bel-step .frame { aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; background: var(--pine-3); }
-.bel-step .frame img { width: 100%; height: 100%; object-fit: cover; }
-.bel-step p { color: var(--sage); font-size: 17px; max-width: 34em; }
+.bel-step { min-height: min(58vh, 520px); display: grid; align-content: center; gap: 14px; border-top: 1px solid var(--line-d); transition: opacity .5s; }
+.bel-step:last-child { border-bottom: 1px solid var(--line-d); }
+.bel-step p { color: var(--sage); font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; max-width: 30em; }
 .bel-step p b { color: var(--mist); font-weight: 600; }
 .bel-step .bel-inline { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .js .bel-step:not(.on) { opacity: .35; }
 @media (max-width: 900px) {
   .bel-grid { grid-template-columns: 1fr; }
   .bel-pin { display: none; }
-  .bel-step { min-height: 0; padding-block: 24px; }
+  .bel-step { min-height: 0; padding-block: 26px; }
   .bel-step .bel-inline { position: static; width: auto; height: auto; clip: auto; white-space: normal; quotes: none; font: 400 clamp(28px, 7vw, 40px)/1.1 var(--serif); color: var(--mist); }
   .js .bel-step:not(.on) { opacity: 1; }
 }

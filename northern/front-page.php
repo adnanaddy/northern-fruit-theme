@@ -111,7 +111,6 @@ $nf_people = nf_people();
 			<ol class="bel-steps">
 				<?php foreach ( $nf_beliefs as $nf_k => $nf_n ) : ?>
 					<li class="bel-step<?php echo 0 === $nf_k ? ' on' : ''; ?>" data-i="<?php echo (int) $nf_k; ?>">
-						<div class="frame"><img src="<?php echo esc_url( nf_img( "belief{$nf_n}_img" ) ); ?>" alt="<?php echo esc_attr( nf_img_alt( "belief{$nf_n}_img", '' ) ); ?>" width="1000" height="750" loading="lazy"></div>
 						<q class="bel-inline"><?php nf_t( "belief{$nf_n}_quote" ); ?></q>
 						<p><?php nf_h( "belief{$nf_n}_proof" ); ?></p>
 					</li>
