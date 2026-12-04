@@ -285,21 +285,6 @@
     requestAnimationFrame(loop);
   }
 
-  /* ---------- what we believe: the belief stays pinned and changes as the photos scroll ---------- */
-  const belSteps = $$('.bel-step'), belQuotes = $$('.bel-quotes q'), belDots = $$('.bel-dots i'), belNum = $('#belNum');
-  if (belSteps.length) {
-    const belIO = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (!en.isIntersecting) return;
-        const i = +en.target.dataset.i;
-        belSteps.forEach(s => s.classList.toggle('on', s === en.target));
-        belQuotes.forEach((q, k) => { q.classList.toggle('on', k === i); q.classList.toggle('past', k < i); });
-        belDots.forEach((d, k) => d.classList.toggle('on', k === i));
-        if (belNum) belNum.textContent = String(i + 1);
-      });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    belSteps.forEach(s => belIO.observe(s));
-  }
 
   /* ---------- floating Talk to us ---------- */
   const fabBtn = $('#fabBtn'), fabPanel = $('#fabPanel');
