@@ -570,20 +570,31 @@ body.admin-bar .sheet { padding-top: calc(env(safe-area-inset-top, 0px) + 142px)
 @media (max-width: 600px) { .fab-btn span { display: none; } .fab-btn { padding: 16px; } }
 @media (prefers-reduced-motion: reduce) { .live, .fab-panel { animation: none; } }
 
-/* What we believe: pinned photo that changes as each belief is read */
-.bel-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(36px, 6vw, 96px); margin-top: clamp(40px, 6vw, 80px); }
-.bel-stage { position: sticky; top: 110px; height: min(70vh, 640px); border-radius: 4px; overflow: hidden; background: var(--pine-3); }
-.bel-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 1s var(--ease), transform 1.6s var(--ease); }
-.bel-stage img.on { opacity: 1; transform: none; }
-.bel-stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(10, 22, 16, .7)); }
-.bel-count { position: absolute; left: 22px; bottom: 18px; z-index: 2; color: #fff; font-size: 15px; font-variant-numeric: tabular-nums; }
-.bel-count b { font: 400 44px/1 var(--serif); margin-right: 4px; }
-.bel-grid .beliefs-list { margin: 0; }
-.bel-grid .belief { grid-template-columns: 1fr; min-height: min(62vh, 560px); align-content: center; gap: 18px; transition: opacity .5s, padding .5s var(--ease); }
-.js .bel-grid .belief:not(.on) { opacity: .32; }
+/* What we believe: the belief stays pinned on the left and changes as its photo scrolls by on the right */
+.bel-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 120px); margin-top: clamp(40px, 6vw, 80px); }
+.bel-pin { position: sticky; top: 24vh; align-self: start; display: grid; gap: 28px; }
+.bel-count { font-size: 15px; color: var(--sage); font-variant-numeric: tabular-nums; }
+.bel-count b { font: 400 44px/1 var(--serif); color: var(--mist); margin-right: 6px; }
+.bel-quotes { display: grid; }
+.bel-quotes q { grid-area: 1 / 1; quotes: none; font: 400 clamp(34px, 4vw, 60px)/1.08 var(--serif); letter-spacing: -.01em; text-wrap: balance; opacity: 0; transform: translateY(34px); transition: opacity .6s var(--ease), transform .8s var(--ease); }
+.bel-quotes q.past { transform: translateY(-34px); }
+.bel-quotes q.on { opacity: 1; transform: none; }
+.bel-dots { display: flex; gap: 8px; }
+.bel-dots i { width: 28px; height: 3px; border-radius: 2px; background: var(--line-d); transition: background .4s, width .4s var(--ease); }
+.bel-dots i.on { width: 48px; background: var(--petal); }
+.bel-steps { list-style: none; margin: 0; padding: 0; display: grid; }
+.bel-step { min-height: min(84vh, 760px); display: grid; align-content: center; gap: 18px; transition: opacity .5s; }
+.bel-step .frame { aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; background: var(--pine-3); }
+.bel-step .frame img { width: 100%; height: 100%; object-fit: cover; }
+.bel-step p { color: var(--sage); font-size: 17px; max-width: 34em; }
+.bel-step p b { color: var(--mist); font-weight: 600; }
+.bel-step .bel-inline { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.js .bel-step:not(.on) { opacity: .35; }
 @media (max-width: 900px) {
   .bel-grid { grid-template-columns: 1fr; }
-  .bel-stage { display: none; }
-  .bel-grid .belief { min-height: 0; }
-  .js .bel-grid .belief:not(.on) { opacity: 1; }
+  .bel-pin { display: none; }
+  .bel-step { min-height: 0; padding-block: 24px; }
+  .bel-step .bel-inline { position: static; width: auto; height: auto; clip: auto; white-space: normal; quotes: none; font: 400 clamp(28px, 7vw, 40px)/1.1 var(--serif); color: var(--mist); }
+  .js .bel-step:not(.on) { opacity: 1; }
 }
+@media (prefers-reduced-motion: reduce) { .bel-quotes q { transform: none !important; } }

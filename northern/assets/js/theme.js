@@ -285,19 +285,20 @@
     requestAnimationFrame(loop);
   }
 
-  /* ---------- what we believe: same scroll story as blossom to box ---------- */
-  const beliefs = $$('.bel-grid .belief'), belImgs = $$('.bel-stage img'), belNum = $('#belNum');
-  if (beliefs.length) {
+  /* ---------- what we believe: the belief stays pinned and changes as the photos scroll ---------- */
+  const belSteps = $$('.bel-step'), belQuotes = $$('.bel-quotes q'), belDots = $$('.bel-dots i'), belNum = $('#belNum');
+  if (belSteps.length) {
     const belIO = new IntersectionObserver(entries => {
       entries.forEach(en => {
         if (!en.isIntersecting) return;
         const i = +en.target.dataset.i;
-        beliefs.forEach(b => b.classList.toggle('on', b === en.target));
-        belImgs.forEach((im, k) => im.classList.toggle('on', k === i));
+        belSteps.forEach(s => s.classList.toggle('on', s === en.target));
+        belQuotes.forEach((q, k) => { q.classList.toggle('on', k === i); q.classList.toggle('past', k < i); });
+        belDots.forEach((d, k) => d.classList.toggle('on', k === i));
         if (belNum) belNum.textContent = String(i + 1);
       });
     }, { rootMargin: '-45% 0px -45% 0px' });
-    beliefs.forEach(b => belIO.observe(b));
+    belSteps.forEach(s => belIO.observe(s));
   }
 
   /* ---------- floating Talk to us ---------- */

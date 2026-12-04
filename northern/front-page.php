@@ -99,12 +99,25 @@ $nf_people = nf_people();
 		</div>
 		<?php $nf_beliefs = array_values( array_filter( range( 1, 5 ), fn( $n ) => '' !== nf_get( "belief{$n}_quote" ) ) ); ?>
 		<div class="bel-grid">
-			<div class="bel-stage" aria-hidden="true">
-				<?php foreach ( $nf_beliefs as $nf_k => $nf_n ) : ?>
-					<img<?php echo 0 === $nf_k ? ' class="on"' : ''; ?> src="<?php echo esc_url( nf_img( "belief{$nf_n}_img" ) ); ?>" alt="" width="1000" height="1333" loading="lazy">
-				<?php endforeach; ?>
+			<div class="bel-pin" aria-hidden="true">
 				<span class="bel-count"><b id="belNum">1</b>of <?php echo count( $nf_beliefs ); ?></span>
+				<div class="bel-quotes">
+					<?php foreach ( $nf_beliefs as $nf_k => $nf_n ) : ?>
+						<q<?php echo 0 === $nf_k ? ' class="on"' : ''; ?>><?php nf_t( "belief{$nf_n}_quote" ); ?></q>
+					<?php endforeach; ?>
+				</div>
+				<div class="bel-dots"><?php foreach ( $nf_beliefs as $nf_k => $nf_n ) : ?><i<?php echo 0 === $nf_k ? ' class="on"' : ''; ?>></i><?php endforeach; ?></div>
 			</div>
+			<ol class="bel-steps">
+				<?php foreach ( $nf_beliefs as $nf_k => $nf_n ) : ?>
+					<li class="bel-step<?php echo 0 === $nf_k ? ' on' : ''; ?>" data-i="<?php echo (int) $nf_k; ?>">
+						<div class="frame"><img src="<?php echo esc_url( nf_img( "belief{$nf_n}_img" ) ); ?>" alt="<?php echo esc_attr( nf_img_alt( "belief{$nf_n}_img", '' ) ); ?>" width="1000" height="750" loading="lazy"></div>
+						<q class="bel-inline"><?php nf_t( "belief{$nf_n}_quote" ); ?></q>
+						<p><?php nf_h( "belief{$nf_n}_proof" ); ?></p>
+					</li>
+				<?php endforeach; ?>
+			</ol>
+		</div>
 			<ul class="beliefs-list">
 				<?php foreach ( $nf_beliefs as $nf_k => $nf_n ) : ?>
 					<li class="belief<?php echo 0 === $nf_k ? ' on' : ''; ?>" data-i="<?php echo (int) $nf_k; ?>"><q><?php nf_t( "belief{$nf_n}_quote" ); ?></q><p><?php nf_h( "belief{$nf_n}_proof" ); ?></p></li>
